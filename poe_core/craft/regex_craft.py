@@ -6,6 +6,8 @@ from poe_core.positions import REGEX_LINE_EDIT_POSITION, CRAFT_KOSTIL_POSITION, 
 from poe_core.regex_filter import RegexFilter
 from poe_core.window import Window
 
+import keyboard
+
 
 class RegexCraft(AbstractCraft):
     def __init__(self, regex_filter: RegexFilter):
@@ -19,10 +21,18 @@ class RegexCraft(AbstractCraft):
         Window.mouse_right_click(ALTERATION_ORB_POSITION)
         pyautogui.keyDown("shift")
         Window.move_to_position(CRAFT_POSITION)
-        while True:
-            Window.mouse_left_click()
-            current_screen = Window.get_current_screen_window()
-            if current_screen[*CRAFT_KOSTIL_POSITION] == ACCEPT_CRAFT_COLOR:
-                break
-        pyautogui.keyDown("shift")
+        try:
+            while True:
+                if keyboard.is_pressed("esc"):
+                    print("Выход по ESC")
+                    break
+
+                Window.mouse_left_click()
+                current_screen = Window.get_current_screen_window()
+
+                if current_screen[*CRAFT_KOSTIL_POSITION] == ACCEPT_CRAFT_COLOR:
+                    print("Крафт завершён — нужный мод найден")
+                    break
+        finally:
+            pyautogui.keyUp("shift")
 

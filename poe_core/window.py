@@ -21,8 +21,8 @@ class Window:
 
     @staticmethod
     def mouse_left_click(position: Optional[Tuple[int, int]] = None,
-                         move_duration_value: float = 0.5,
-                         move_duration_dispersion: float = 0.1) -> None:  # TODO: пока костыльненько
+                         move_duration_value: float = 0.25,
+                         move_duration_dispersion: float = 0.05) -> None:  # TODO: пока костыльненько
         if position is not None:
             Window.move_to_position(position, move_duration_value, move_duration_dispersion)
         pyautogui.click()

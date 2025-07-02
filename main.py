@@ -7,5 +7,5 @@ from poe_core.window import Window
 time.sleep(2)
 # Window.get_current_screen_window_to_file()
 
-regexCraft = RegexCraft("\"mana\"")
+regexCraft = RegexCraft("\"Carbonising|Vapourising|Crystalising\"")
 regexCraft.run_craft()

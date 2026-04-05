@@ -1,3 +1,5 @@
+import time
+
 import pyautogui
 
 from poe_core.craft.abstract_craft import AbstractCraft
@@ -28,6 +30,7 @@ class RegexCraft(AbstractCraft):
                     break
 
                 Window.mouse_left_click()
+                time.sleep(0.01)
                 current_screen = Window.get_current_screen_window()
 
                 if current_screen[*CRAFT_KOSTIL_POSITION] == ACCEPT_CRAFT_COLOR:

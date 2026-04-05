@@ -7,5 +7,6 @@ from poe_core.window import Window
 time.sleep(2)
 # Window.get_current_screen_window_to_file()
 
-regexCraft = RegexCraft("\"Carbonising|Vapourising|Crystalising\"")
+regexCraft = RegexCraft("\2") # wand
+# regexCraft = RegexCraft("\"Incorporeal|Hummingbird's|Phantasm's|of the Genius|of Nullification|of Abjuration\"" )
 regexCraft.run_craft()

@@ -2,16 +2,7 @@ from recombinator import run_simulation
 
 if __name__ == "__main__":
     data = [
-        # ("AB", "CD"),
-        # ("AB", "AC"),
-        # ("AB", "ABC"),
-        # ("AB", "C"),
-        # ("A", ""),
-        # ("ABC", "AD"),
-        # ("ABC", "ADE"),
-        ("A", "A"),
-        ("AB", "AB"),
-        ("AB", "AC")
+        ("1", "2A")
     ]
 
     for item1, item2 in data:

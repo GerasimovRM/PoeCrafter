@@ -10,9 +10,12 @@ POOL_PROBABILITIES = {
     6: ([2, 3], [0.3, 0.7]),
 }
 
+HYPOTHESIS = set
+NEG_HYPOTHESIS = set if HYPOTHESIS is list else list
+
 def choose_num_mods(pool):
     # Учитываем повторы
-    unique_mods = set(pool)
+    unique_mods = HYPOTHESIS(pool)
 
     # Особое правило: если мод один, но встречается >=2 раза, шанс = 100% на 1 мод
     if len(unique_mods) == 1 and pool.count(list(unique_mods)[0]) > 1:
@@ -33,14 +36,14 @@ def recombine(mods1, mods2):
     if num_mods == 0:
         return tuple()
 
-    unique_pool = sorted(set(pool))
+    unique_pool = sorted(HYPOTHESIS(pool))
 
     num_mods = min(num_mods, len(unique_pool))
 
-    return tuple(sorted(random.sample(unique_pool, num_mods)))
+    return tuple(sorted(NEG_HYPOTHESIS(random.sample(unique_pool, num_mods))))
 
 
-def run_simulation(item1, item2, trials=300_000):
+def run_simulation(item1, item2, trials=600000):
     outcomes = Counter()
     mods_distribution = Counter()
 

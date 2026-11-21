@@ -31,6 +31,10 @@ class RegexCraft(AbstractCraft):
 
                 Window.mouse_left_click()
                 time.sleep(0.01)
+                pyautogui.keyDown("alt")
+                Window.mouse_left_click()
+                pyautogui.keyUp("alt")
+                time.sleep(0.01)
                 current_screen = Window.get_current_screen_window()
 
                 if current_screen[*CRAFT_KOSTIL_POSITION] == ACCEPT_CRAFT_COLOR:

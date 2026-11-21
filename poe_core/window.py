@@ -45,5 +45,5 @@ class Window:
                                                                        move_duration_dispersion))
 
     @staticmethod
-    def enter_text_using_keyboard(text: str, interval: float = 0.05, dispersion: float = 0.01):
+    def enter_text_using_keyboard(text: str, interval: float = 0.5, dispersion: float = 0.15):
         pyautogui.write(text, interval + random.uniform(-dispersion, dispersion))
